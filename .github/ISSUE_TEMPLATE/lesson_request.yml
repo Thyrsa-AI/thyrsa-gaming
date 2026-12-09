@@ -1,0 +1,21 @@
+name: 📚 Lesson request
+description: A production problem you would like written up as a lesson.
+labels: ["lesson-request"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What goes wrong, in which engine/tool and version.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you already ruled out
+      description: Causes you tried that did not fix it. This is the most useful part.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: Unity 6000.x URP 17 / Blender 4.x / ...

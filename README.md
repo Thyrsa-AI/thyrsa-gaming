@@ -17,6 +17,8 @@
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-111111?style=flat-square&logo=python&logoColor=white">
   <img alt="Unity 6 URP" src="https://img.shields.io/badge/Unity-6%20%C2%B7%20URP-111111?style=flat-square&logo=unity&logoColor=white">
   <img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP-server-111111?style=flat-square&logo=modelcontextprotocol&logoColor=white">
+  <a href="../../actions/workflows/codeql.yml"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/Thyrsa-AI/thyrsa-gaming/codeql.yml?branch=main&label=CodeQL&style=flat-square"></a>
+  <a href="../../discussions"><img alt="Discussions" src="https://img.shields.io/github/discussions/Thyrsa-AI/thyrsa-gaming?style=flat-square&color=b08c34&label=discussions"></a>
   <a href="../../stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Thyrsa-AI/thyrsa-gaming?style=flat-square&color=111111"></a>
 </p>
 
@@ -221,19 +223,64 @@ Designed and written with **[Claude](https://www.anthropic.com/claude)** by Anth
 
 ## ✦ Roadmap
 
+This project evolves in the open. Each item below is a tracked issue: follow it, comment on it, or pick it up.
+
 - [x] Journal with full-text search, CLI, MCP server, HTTP API
 - [x] Brain template, handoff check, leak guard, CI
 - [x] Unity package: sliders, check shots, import rules, build stamp, instancing keeper
+- [x] AI game dev toolkit (72 tools) and FAQ
 - [ ] `thyrsa init`: one command that gives any game project a self-running brain
 - [ ] Claude Code hooks and commands: the brain loads, logs and hands off on its own
+- [ ] Five-minute journal walkthrough with expected output
+- [ ] Runnable pop-test example with fixtures
 - [ ] Blender add-on that files assets into the journal
 - [ ] Web dashboard for the journal
 - [ ] Sample project wired end to end
+
+New lessons land as we hit and solve real production problems. Watch the repo (**Watch → Custom → Releases**) to get them.
+
+## ✦ Community
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**💬 Discussions**<br>
+Questions, ideas, and *Show and tell* for what you built with the kit.<br>
+[Join the conversation →](../../discussions)
+
+</td>
+<td width="33%" valign="top">
+
+**🧩 Contribute**<br>
+Start with a [`good first issue`](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), or write up a lesson from your own production.<br>
+[How to contribute →](CONTRIBUTING.md)
+
+</td>
+<td width="33%" valign="top">
+
+**🤝 Collaborate**<br>
+Studios, tool makers, educators, creators and AI companies: integrations, joint write-ups, partnerships.<br>
+[Get in touch →](SUPPORT.md#collaborations)
+
+</td>
+</tr>
+</table>
+
+<p align="center">
+  <a href="../../graphs/contributors"><img src="https://contrib.rocks/image?repo=Thyrsa-AI/thyrsa-gaming" alt="Contributors"></a>
+</p>
+
+<p align="center">
+  <a href="https://star-history.com/#Thyrsa-AI/thyrsa-gaming&Date"><img src="https://api.star-history.com/svg?repos=Thyrsa-AI/thyrsa-gaming&type=Date" alt="Star history" width="600"></a>
+</p>
 
 ## ✦ Security · Contributing · License
 
 - **Security:** every commit, push and CI run is leak-checked. Report issues privately: [`SECURITY.md`](SECURITY.md).
 - **Contributing:** issues and pull requests welcome; tests and a clean leak check required: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- **Support:** help, collaborations and ways to support the project: [`SUPPORT.md`](SUPPORT.md).
+- **Citing:** use the *Cite this repository* button (from [`CITATION.cff`](CITATION.cff)).
 - **License:** [MIT](LICENSE) © 2026 Thyrsa.
 
 <br>

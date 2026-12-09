@@ -2,6 +2,12 @@
 
 Thanks for helping. This project grows from real production use, so the best contributions come with evidence.
 
+## Where to start
+
+- **New here?** Pick an issue labelled [`good first issue`](https://github.com/Thyrsa-AI/thyrsa-gaming/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Each one has acceptance criteria.
+- **Have a production war story?** Lessons are the most valued contribution. Follow *Problem / What we ruled out / Fix / How to prove it*.
+- **Want to build something bigger?** Comment on a `roadmap` issue first so we can plan it together.
+
 ## Ground rules
 
 1. **Open an issue first** for anything bigger than a typo, so we can agree on the direction before you build.
