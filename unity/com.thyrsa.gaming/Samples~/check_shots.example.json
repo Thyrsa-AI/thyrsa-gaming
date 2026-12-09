@@ -1,0 +1,24 @@
+{
+ "focus": "canyon-bridge",
+ "timelapse": false,
+ "timelapseFrames": 72,
+ "sets": [
+  { "name": "core", "run": "core", "shots": [
+   { "id": "approach",    "area": "overview", "cam": [0, 40, -400],  "look": [0, 10, 0] },
+   { "id": "from-above",  "area": "overview", "cam": [0, 260, -300], "look": [0, 0, 0] },
+   { "id": "gate",        "area": "town",     "cam": [0, 1.7, -60],  "look": [0, 4, 0] },
+   { "id": "market",      "area": "town",     "cam": [30, 1.7, -20], "look": [0, 3, 10] },
+   { "id": "dune-sea",    "area": "desert",   "cam": [-200, 6, -150],"look": [-400, 0, 50] },
+   { "id": "dusk-skyline","area": "desert",   "cam": [120, 4, -220], "look": [0, 20, 0], "hour": 18.5 }
+  ] },
+  { "name": "canyon-bridge", "run": "focus", "shots": [
+   { "id": "side",        "area": "canyon-bridge", "cam": [-80, 6, 300],  "look": [0, 10, 320] },
+   { "id": "end-on",      "area": "canyon-bridge", "cam": [0, 4, 220],    "look": [0, 10, 320] },
+   { "id": "high",        "area": "canyon-bridge", "cam": [60, 60, 260],  "look": [0, 0, 320] },
+   { "id": "person",      "area": "canyon-bridge", "cam": [6, 1.7, 290],  "look": [0, 6, 330] }
+  ] },
+  { "name": "oasis", "run": "retired", "shots": [
+   { "id": "pool",        "area": "oasis", "cam": [300, 3, 100], "look": [320, 0, 140] }
+  ] }
+ ]
+}

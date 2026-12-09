@@ -8,6 +8,13 @@
 // brings everything back. Run the player with a window: -batchmode / -nographics render nothing.
 //
 // Time of day: your game sets CheckShots.SetHour = hour => mySky.SetHour(hour); (hour 0..24).
+//
+// Shot plan (optional, recommended once you have more than a handful of poses): assign a JSON TextAsset to `plan`.
+//   core   ~20 fixed views sorted by area, every build   -> c<NN>-<area>-<id>.png, each with its frame time in ms
+//   focus  the views of the piece you are working on now -> f-<set>-<id>.png   ("focus": "<set>[,<set>]")
+//   retired sets stay in the file but do not run. "timelapse": true runs the day time-lapse (timelapseFrames frames).
+// Writes shot_plan.json (set, area, file, ms per shot) for tools/shot_sheets.py. Edit the plan with tools/shot_plan.py.
+// Why: one pose list per piece of work grows forever and keeps photographing finished work. See docs/lessons/check-shots-core-focus.md.
 using System;
 using System.Collections;
 using System.IO;
@@ -34,6 +41,8 @@ namespace Thyrsa.Gaming
         [Tooltip("Camera to move. Empty = Camera.main.")]
         public Camera cam;
         public Pose[] poses = new Pose[0];
+        [Tooltip("Optional shot plan (JSON, see Samples~/check_shots.example.json). When set, it replaces the poses list.")]
+        public TextAsset plan;
         [Tooltip("Frames to wait after moving the camera or changing the hour (lighting, streaming, temporal effects).")]
         public int settleFrames = 10;
         [Tooltip("Extra wait in seconds before the first shot (scene loading).")]
@@ -72,6 +81,13 @@ namespace Thyrsa.Gaming
                 yield break;
             }
 
+            if (plan != null)
+            {
+                yield return StartCoroutine(RunPlan(log, n => saved += n));
+                Finish(log.ToString(), saved);
+                yield break;
+            }
+
             for (int i = 0; i < poses.Length; i++)
             {
                 var p = poses[i];
@@ -95,6 +111,51 @@ namespace Thyrsa.Gaming
             }
 
             Finish(log.ToString(), saved);
+        }
+
+        [Serializable] class PlanShot { public string id = "", area = ""; public float[] cam, look; public float hour = -1f; }
+        [Serializable] class PlanSet { public string name = "", run = ""; public PlanShot[] shots; }
+        [Serializable] class Plan { public string focus = ""; public bool timelapse; public int timelapseFrames = 72; public PlanSet[] sets; }
+
+        IEnumerator RunPlan(StringBuilder log, Action<int> count)
+        {
+            Plan p;
+            try { p = JsonUtility.FromJson<Plan>(plan.text); }
+            catch (Exception ex) { log.AppendLine("ERROR plan does not parse: " + ex.Message); yield break; }
+            var focus = new System.Collections.Generic.HashSet<string>();
+            foreach (var f in (p.focus ?? "").Split(',')) if (f.Trim().Length > 0) focus.Add(f.Trim());
+            var man = new StringBuilder("{\"focus\":\"" + (p.focus ?? "") + "\",\"shots\":[");
+            bool first = true; int nCore = 0, nFocus = 0; float sum = 0f;
+            foreach (var set in p.sets ?? new PlanSet[0])
+            {
+                bool core = set.run == "core", isFocus = set.run == "focus" && focus.Contains(set.name);
+                if ((!core && !isFocus) || set.shots == null) continue;
+                foreach (var q in set.shots)
+                {
+                    if (q.cam == null || q.look == null || q.cam.Length < 3 || q.look.Length < 3) continue;
+                    var a = new Vector3(q.cam[0], q.cam[1], q.cam[2]); var b = new Vector3(q.look[0], q.look[1], q.look[2]);
+                    cam.transform.SetPositionAndRotation(a, Quaternion.LookRotation(b - a));
+                    if (q.hour >= 0f) SetHour?.Invoke(q.hour);
+                    string file = core ? $"c{nCore + 1:00}-{Flat(q.area)}-{Flat(q.id)}.png" : $"f-{Flat(set.name)}-{Flat(q.id)}.png";
+                    yield return StartCoroutine(Capture(file, log));
+                    float ms = -1f;
+                    if (core)
+                    {   // frame time at this view: vsync off, 30 frames after 8 to settle
+                        int vs = QualitySettings.vSyncCount, tfr = Application.targetFrameRate; QualitySettings.vSyncCount = 0; Application.targetFrameRate = -1;
+                        float acc = 0f; for (int f = 0; f < 38; f++) { yield return null; if (f >= 8) acc += Time.unscaledDeltaTime; }
+                        QualitySettings.vSyncCount = vs; Application.targetFrameRate = tfr; ms = acc / 30f * 1000f; sum += ms; nCore++;
+                    }
+                    else nFocus++;
+                    man.Append((first ? "" : ",") + "{\"set\":\"" + set.name + "\",\"area\":\"" + (core ? q.area : "focus-" + set.name) + "\",\"file\":\"" + file + "\",\"ms\":" + ms.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + "}");
+                    first = false;
+                }
+            }
+            if (p.timelapse && _timelapse <= 0) _timelapse = Mathf.Clamp(p.timelapseFrames, 24, 288);
+            if (_timelapse > 0 && p.sets != null)
+                for (int f = 0; f < _timelapse; f++) { SetHour?.Invoke(24f * f / _timelapse); yield return StartCoroutine(Capture($"frame_{f:000}.png", log)); count(1); }
+            File.WriteAllText(Path.Combine(_folder, "shot_plan.json"), man.Append("]}").ToString());
+            log.AppendLine($"plan: {nCore} core + {nFocus} focus ({(focus.Count > 0 ? p.focus : "no focus")}), core frame time average {(nCore > 0 ? sum / nCore : 0f):0.0} ms");
+            count(nCore + nFocus);
         }
 
         void Place(Pose p)
