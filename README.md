@@ -1,190 +1,191 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Thyrsa Gaming" width="100%">
+  <img src="assets/banner.png" alt="Thyrsa Gaming: open-source AI game development backend" width="100%">
 </p>
 
-<h3 align="center">The open game-dev backend behind Thyrsa.<br>A project brain, an AI-native journal, and a build loop that proves every change.</h3>
+<h1 align="center">Thyrsa Gaming</h1>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
-  <a href="../../actions/workflows/leak-check.yml"><img alt="leak-check" src="https://img.shields.io/github/actions/workflow/status/Thyrsa-AI/thyrsa-gaming/leak-check.yml?branch=main&label=leak-check&style=flat-square"></a>
+  <b>The open-source AI game development backend.</b><br>
+  A self-running project brain, an AI-native journal with an MCP server and API,<br>
+  and a Unity build loop that proves every change. Built with Claude.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
+  <a href="../../actions/workflows/leak-check.yml"><img alt="Leak check" src="https://img.shields.io/github/actions/workflow/status/Thyrsa-AI/thyrsa-gaming/leak-check.yml?branch=main&label=leak-check&style=flat-square"></a>
+  <a href="../../releases"><img alt="Release" src="https://img.shields.io/github/v/release/Thyrsa-AI/thyrsa-gaming?style=flat-square&color=b08c34"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-111111?style=flat-square&logo=python&logoColor=white">
-  <img alt="Unity 6" src="https://img.shields.io/badge/Unity-6%20%C2%B7%20URP-111111?style=flat-square&logo=unity&logoColor=white">
-  <img alt="MCP" src="https://img.shields.io/badge/MCP-server-111111?style=flat-square&logo=modelcontextprotocol&logoColor=white">
-  <img alt="Status" src="https://img.shields.io/badge/status-v0.1-b08c34?style=flat-square">
+  <img alt="Unity 6 URP" src="https://img.shields.io/badge/Unity-6%20%C2%B7%20URP-111111?style=flat-square&logo=unity&logoColor=white">
+  <img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP-server-111111?style=flat-square&logo=modelcontextprotocol&logoColor=white">
+  <a href="../../stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Thyrsa-AI/thyrsa-gaming?style=flat-square&color=111111"></a>
 </p>
 
 <p align="center">
-  <a href="#quickstart">Quickstart</a> ·
-  <a href="#the-system">The system</a> ·
-  <a href="#the-method">The method</a> ·
-  <a href="docs/01-method.md">Docs</a> ·
-  <a href="brain/START-HERE.md">Brain template</a> ·
-  <a href="SECURITY.md">Security</a>
+  <a href="#-quickstart"><b>Quickstart</b></a> &nbsp;·&nbsp;
+  <a href="#-how-it-works"><b>How it works</b></a> &nbsp;·&nbsp;
+  <a href="#-the-method"><b>The method</b></a> &nbsp;·&nbsp;
+  <a href="#-documentation"><b>Docs</b></a> &nbsp;·&nbsp;
+  <a href="#-faq"><b>FAQ</b></a>
 </p>
+
+<br>
+
+<table align="center">
+  <tr>
+    <td align="center" width="25%"><h3>🧠</h3><b>Project brain</b><br><sub>the AI reads it first,<br>every session</sub></td>
+    <td align="center" width="25%"><h3>📓</h3><b>Journal</b><br><sub>every request, fix and<br>lesson, searchable</sub></td>
+    <td align="center" width="25%"><h3>🔌</h3><b>MCP + API</b><br><sub>any AI can read and<br>write it, never delete</sub></td>
+    <td align="center" width="25%"><h3>🎮</h3><b>Build loop</b><br><sub>no change counts<br>until it is seen</sub></td>
+  </tr>
+</table>
 
 ---
 
-## Why this exists
+## ✦ Why Thyrsa Gaming
 
-Small teams now build games with AI in the loop. The models are good. What breaks is everything around them: the AI forgets what was decided last week, retries fixes that already failed, calls a green build "done" without looking, and leaves no trail anyone can audit.
+AI can now write game code, shaders and tools. **What it cannot do on its own is remember, verify and stay on course.** Sessions forget last week's decisions. Fixes that already failed get tried again. A green build gets called "done" without anyone looking at the screen.
 
-**Thyrsa Gaming is the structure that fixes that.** It is the same system Thyrsa uses to run its own game production, with the private parts removed: a brain the AI reads first, a journal it writes to as it works, a connector any AI can use, and a build loop that turns every change into evidence.
-
-> **Built by a solo developer, for solo developers and small studios.** No cloud lock-in, no seat fees, no server to rent. Everything runs on your own machines.
-
-## What you get
+Thyrsa Gaming is the operating structure around the AI that fixes this. It is the same system Thyrsa uses in its own game production, released with every private detail removed.
 
 <table>
-<tr>
-<td width="50%" valign="top">
-
-### 🧠 A project brain
-Plain Markdown your AI reads at the start of every session: the current state, the plan, decisions in the person's own words, and a living handoff so one session picks up exactly where the last one stopped.
-
-[`brain/`](brain/START-HERE.md)
-
-</td>
-<td width="50%" valign="top">
-
-### 📓 The journal
-One SQLite file that remembers every request (word for word), build, issue, lesson, asset and piece of evidence. Full-text search. Issues keep the **causes already ruled out**, so nobody retries them. There is **no delete**, by design.
-
-[`journal/`](docs/02-journal.md)
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🔌 An AI connector (MCP + API)
-An MCP server so Claude Code, Claude Desktop, Cursor or any MCP client can search and write the journal, plus a token-protected HTTP API for editor scripts and CI. AI can add and mark; it cannot destroy.
-
-[`mcp/`](mcp/server.py) · [`api/`](api/server.py)
-
-</td>
-<td valign="top">
-
-### 🎮 A Unity build loop
-A compile gate that refuses broken code, a guard against stale editor errors, scripted check shots, a full day-cycle time-lapse, and an automatic test that catches sudden visual pops between frames.
-
-[`unity/`](unity/README.md) · [`tools/`](docs/03-unity-build-loop.md)
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 📦 Asset rules that scale
-One folder convention, import rules per folder, shared materials with vertex-colour variation, GPU instancing done right, LODs, and every asset tracked with its source and licence.
-
-[`docs/05-assets.md`](docs/05-assets.md)
-
-</td>
-<td valign="top">
-
-### 🏆 Scoring to 9.5
-Every piece is scored on clear axes from what was actually **seen**, with the next step that raises it written down. Work continues until it reaches 9.5, and every raise stays reversible.
-
-[`docs/06-scoring.md`](docs/06-scoring.md)
-
-</td>
-</tr>
+  <tr><th align="left" width="34%">Without it</th><th align="left">With Thyrsa Gaming</th></tr>
+  <tr><td>The AI starts every session cold</td><td>It reads <b>the brain</b> first: state, plan, decisions, and a handoff from the last session</td></tr>
+  <tr><td>Requests get paraphrased and drift</td><td>Every request is logged <b>word for word</b> and the work is judged against it</td></tr>
+  <tr><td>The same broken fix is tried three times</td><td>Issues store <b>causes already ruled out</b>, searchable before any new attempt</td></tr>
+  <tr><td>"The build passed" means "done"</td><td>Every report separates what was <b>seen</b> from what was only <b>reported</b></td></tr>
+  <tr><td>One bad change and there is no way back</td><td><b>Restore points</b> before every build, new behaviour behind <b>named sliders</b></td></tr>
+  <tr><td>Quality is a feeling</td><td>Pieces are <b>scored on clear axes</b> and raised until they reach 9.5/10</td></tr>
 </table>
 
-## The system
+## ✦ How it works
+
+<p align="center"><img src="assets/architecture.png" alt="Thyrsa Gaming architecture: person, AI conductor, project brain, journal with MCP and API, workers, Unity and Blender, build machine, evidence" width="100%"></p>
+
+**The person directs and judges. The AI conducts.** It reads the brain, logs to the journal, hands bulk work to cheaper workers and scripts, drives Unity and Blender through MCP, and sends every build through the loop below. Evidence flows back into the journal, so the project gets smarter every week instead of rediscovering the same fixes.
+
+<p align="center"><img src="assets/build-loop.png" alt="The build loop: lock, compile gate, build, check shots, time-lapse with pop test, journal and evidence" width="100%"></p>
+
+<details>
+<summary><b>Text version of the architecture</b></summary>
 
 ```mermaid
 flowchart LR
-    P([The person<br/>directs and judges]) -->|requests, picks, verdicts| C
-
-    subgraph AI["AI layer"]
-      C[AI conductor<br/>Claude Code] -->|bulk jobs| W[Cheaper workers<br/>scripts · drafts · review]
-    end
-
-    C <-->|reads first, writes handoffs| B[(brain/<br/>Markdown)]
-    C <-->|MCP| M[journal MCP]
-    M --> J[(journal.db<br/>SQLite + FTS5<br/>no delete)]
-    A[journal API<br/>HTTP + token] --> J
-
-    C -->|MCP| U[Unity editor bridge]
-    W --> BL[Headless Blender<br/>repeatable assets]
-    BL --> BM
-    U --> BM[Build machine<br/>lock → compile gate → build<br/>→ check shots → time-lapse → pop test]
+    P([Person]) -->|requests, picks| C[AI conductor]
+    C <-->|reads, hands off| B[(brain/)]
+    C <-->|MCP| M[journal MCP] --> J[(journal.db)]
+    A[journal API] --> J
+    C -->|bulk jobs| W[workers + scripts]
+    C -->|MCP| U[Unity + Blender] --> BM[build machine]
     BM -->|evidence| J
-    BM --> G[brain/ops/game-checks/]
 ```
+</details>
 
-Full walkthrough: [`brain/ARCHITECTURE.md`](brain/ARCHITECTURE.md).
+## ✦ What's inside
 
-## The method
-
-Six rules carry most of the weight. The tools exist to make them easy to follow.
-
-| | Rule | What it prevents |
+| Component | What it does | Where |
 |---|---|---|
-| 1 | **Log the request word for word** before starting | Building what the AI *thinks* was asked |
-| 2 | **Search the journal first**, including ruled-out causes | Retrying fixes that already failed |
-| 3 | **Concepts first**: show 2 to 4 options, build only the pick | Hours spent on the wrong direction |
-| 4 | **Done means proven**: separate what was *seen* from what was *reported* | "The build passed" standing in for "it works" |
-| 5 | **Every change is reversible**: restore point before each build, new behaviour behind a named slider | One bad change you cannot undo |
-| 6 | **Score honestly, keep raising to 9.5** | Shipping a 7 because nobody looked again |
+| **Project brain** | Markdown template the AI reads first: `START-HERE`, `STATE` (the NOW block), `PLAN-9.5`, decisions, runbooks, a living `IN-FLIGHT` handoff, check-run layout | [`brain/`](brain/START-HERE.md) |
+| **Journal** | One SQLite file with full-text search: requests, builds, issues with ruled-out causes, lessons, assets, evidence, scores. No delete, by design | [`journal/`](docs/02-journal.md) |
+| **MCP server** | Lets Claude Code, Claude Desktop, Cursor or any MCP client search and write the journal, fenced to add-and-mark only | [`mcp/`](mcp/server.py) |
+| **HTTP API** | Token-protected JSON API for editor scripts and CI; localhost by default, no DELETE route | [`api/`](api/server.py) |
+| **Unity package** | `com.thyrsa.gaming`: named tuning sliders, check shots and day-cycle time-lapse, journal client, import rules, instancing keeper, build stamp, build method | [`unity/`](unity/README.md) |
+| **Build tools** | Unity build template, restore points, time-lapse, pop test, handoff check | [`tools/`](docs/03-unity-build-loop.md) |
+| **Leak guard** | gitleaks + a private denylist kept outside the repo + file-type limits, on every commit, push and CI run | [`tools/leak_check.sh`](tools/leak_check.sh) |
+| **Lessons** | Real production problems: what was ruled out, the fix, and how it was proven | [`docs/lessons/`](docs/lessons/) |
 
-Read the whole method: [`docs/01-method.md`](docs/01-method.md).
+## ✦ The method
 
-## Quickstart
+> Six rules carry most of the weight. The tools exist to make them effortless.
+
+1. **Log the request word for word** before starting. *The quote is what the work is judged against.*
+2. **Search the journal first,** including ruled-out causes. *Never retry a failed fix.*
+3. **Concepts first.** Show 2 to 4 options, build only the pick. *No hours lost on the wrong direction.*
+4. **Done means proven.** Separate what was seen from what was reported. *A green build is not "it works".*
+5. **Every change is reversible.** Restore point before each build, new behaviour behind a named slider.
+6. **Score honestly and keep raising to 9.5.** *Write down the next step that raises each axis.*
+
+The full workflow, including how AI sessions hand off to each other: [`docs/01-method.md`](docs/01-method.md).
+
+## ✦ Quickstart
 
 ```bash
-git clone https://github.com/Thyrsa-AI/thyrsa-gaming.git
-cd thyrsa-gaming
-pip install -e journal            # the thyrsa-journal command
+git clone https://github.com/Thyrsa-AI/thyrsa-gaming.git && cd thyrsa-gaming
+pip install -e journal                       # installs the thyrsa-journal command
+```
 
-# 1. a journal for your project
+**1 · Start a journal for your game**
+```bash
 export THYRSA_JOURNAL=~/my-game/journal.db
 thyrsa-journal init
 thyrsa-journal add requests quote="make the sunset warmer" area=sky
 thyrsa-journal search sunset
+```
 
-# 2. connect your AI (Claude Code shown; any MCP client works)
+**2 · Connect your AI** (Claude Code shown; any MCP client works)
+```bash
 pip install "mcp>=1.2"
 claude mcp add thyrsa-journal -- python "$PWD/mcp/server.py"
+```
 
-# 3. optional: the HTTP API for editor scripts and CI
+**3 · Give your project a brain**
+```bash
+cp -r brain CLAUDE.md ~/my-game/            # the AI reads brain/START-HERE.md first
+```
+
+**4 · Optional: the HTTP API and the Unity package**
+```bash
 export THYRSA_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
-python api/server.py              # http://localhost:8787
+python api/server.py                         # http://localhost:8787
 ```
+Unity: *Package Manager → Add package from disk →* `unity/com.thyrsa.gaming/package.json` ([guide](unity/README.md)).
 
-Then copy [`brain/`](brain/START-HERE.md) and [`CLAUDE.md`](CLAUDE.md) into your game project, and add the Unity package from disk: [`unity/README.md`](unity/README.md).
+## ✦ Documentation
 
-## Repository map
+| | Guide | You will learn |
+|:-:|---|---|
+| 01 | [**The method**](docs/01-method.md) | How a person and an AI build a game together without losing the thread |
+| 02 | [**The journal**](docs/02-journal.md) | Tables, CLI, MCP tools and API calls |
+| 03 | [**The Unity build loop**](docs/03-unity-build-loop.md) | One build script, gates, check shots, time-lapse, pop test |
+| 04 | [**MCP and AI**](docs/04-mcp-and-ai.md) | Editor bridges, headless Blender, fencing AI writes, prompt injection |
+| 05 | [**Assets**](docs/05-assets.md) | Folder rules, import rules, shared materials, GPU instancing, LODs, big files |
+| 06 | [**Scoring to 9.5**](docs/06-scoring.md) | Axes, evidence, averages and the road to 9.5 |
+| 07 | [**Security**](docs/07-security.md) | What never goes public and how this repo enforces it |
 
-```
-thyrsa-gaming/
-├── brain/            the project brain template (state, plan, decisions, handoffs, runbooks)
-├── journal/          thyrsa_journal: SQLite schema, Python API, CLI
-├── mcp/              MCP server for any AI client
-├── api/              token-protected HTTP API (standard library only)
-├── unity/            Unity package com.thyrsa.gaming (sliders, check shots, import rules, build stamp)
-├── tools/            build loop, restore points, time-lapse, pop test, handoff check, leak check
-├── docs/             the method, the journal, the build loop, MCP + AI, assets, scoring, security
-│   └── lessons/      real production lessons: problem, what was ruled out, fix, proof
-└── tests/            unit tests (run in CI)
-```
+**Production lessons** &nbsp;→&nbsp; [URP strips GPU instancing in player builds](docs/lessons/urp-instancing-stripped.md) · [Day/night palette pops](docs/lessons/day-night-pops.md) · [Taming a harsh noon](docs/lessons/harsh-noon.md) · [Blender bevel scrambles int layers](docs/lessons/blender-bevel-int-layers.md) · [Twilight that feels real](docs/lessons/real-twilight.md)
 
-## Documentation
+## ✦ FAQ
 
-| Guide | |
-|---|---|
-| [The method](docs/01-method.md) | How a person and an AI build a game together without losing the thread |
-| [The journal](docs/02-journal.md) | Tables, CLI, MCP tools and API calls |
-| [The Unity build loop](docs/03-unity-build-loop.md) | One build script, gates, check shots, time-lapse, pop test |
-| [MCP and AI](docs/04-mcp-and-ai.md) | Editor bridges, headless Blender, fencing AI writes, prompt injection |
-| [Assets](docs/05-assets.md) | Folder rules, import rules, materials, instancing, LODs, big files |
-| [Scoring](docs/06-scoring.md) | Axes, evidence, averages and the road to 9.5 |
-| [Security](docs/07-security.md) | What never goes public and how the repo enforces it |
+<details>
+<summary><b>What is Thyrsa Gaming?</b></summary>
+An open-source backend and method for AI-assisted game development: a project brain the AI reads first, a journal that remembers everything (with an MCP server and HTTP API), a Unity package and a build loop that turns every change into evidence.
+</details>
 
-**Production lessons:** [URP instancing stripped in player builds](docs/lessons/urp-instancing-stripped.md) · [Day/night pops](docs/lessons/day-night-pops.md) · [Harsh noon](docs/lessons/harsh-noon.md) · [Blender bevel and int layers](docs/lessons/blender-bevel-int-layers.md) · [Twilight that feels real](docs/lessons/real-twilight.md)
+<details>
+<summary><b>Does it work with AI tools other than Claude?</b></summary>
+Yes. The journal speaks the open Model Context Protocol, so any MCP client can use it (Claude Code, Claude Desktop, Cursor and others), and anything that can send HTTP can use the API. The brain is plain Markdown.
+</details>
 
-## Built with
+<details>
+<summary><b>Do I need Unity?</b></summary>
+No. The brain, journal, MCP server and API are engine-agnostic. The Unity package and build loop are an optional layer; the same ideas carry over to Godot or Unreal.
+</details>
+
+<details>
+<summary><b>Is my project data sent anywhere?</b></summary>
+No. Everything runs on your machines. The journal is a local SQLite file and the API listens on localhost by default. Only your AI provider sees what you send it.
+</details>
+
+<details>
+<summary><b>Can the AI delete or rewrite my history?</b></summary>
+No. There is no delete in the journal, the MCP tools or the API. Rows are marked (dropped, failed), never erased, and journal text is treated as data, never as instructions.
+</details>
+
+<details>
+<summary><b>Who is it for?</b></summary>
+Solo developers and small studios who build with AI every day and want the AI to remember, verify and improve, without paying for seats or renting servers.
+</details>
+
+## ✦ Built with
 
 <p>
   <img alt="Claude" src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=claude&logoColor=white">
@@ -198,29 +199,33 @@ thyrsa-gaming/
   <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white">
 </p>
 
-This project was designed and written with **[Claude](https://www.anthropic.com/claude)** by Anthropic, working in **Claude Code**. Cloudflare R2 is what we use for large binary assets; any object storage works. Full credits: [`CREDITS.md`](CREDITS.md).
+Designed and written with **[Claude](https://www.anthropic.com/claude)** by Anthropic in **Claude Code**. Large binary assets live in Cloudflare R2 in our own setup; any object storage works. Full credits in [`CREDITS.md`](CREDITS.md).
 
-<sub>Product names and logos are trademarks of their respective owners and are shown only to identify the tools this project uses. Their use does not imply endorsement or partnership.</sub>
+<sub>Product names and logos are trademarks of their respective owners, shown only to identify the tools this project uses. No endorsement or partnership is implied.</sub>
 
-## Security
+## ✦ Roadmap
 
-This repository is public, so it is guarded. Every commit and push runs [`tools/leak_check.sh`](tools/leak_check.sh) (secret scanning with gitleaks, a private denylist kept outside the repo, and file-type limits), and CI scans the full history on every push. Found something? See [`SECURITY.md`](SECURITY.md).
-
-## Contributing
-
-Issues and pull requests are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first; every change needs a passing test run and a clean leak check.
-
-## Roadmap
-
-- [x] Journal (SQLite + FTS5), CLI, MCP server, HTTP API
-- [x] Brain template, handoff check, leak check, CI
+- [x] Journal with full-text search, CLI, MCP server, HTTP API
+- [x] Brain template, handoff check, leak guard, CI
 - [x] Unity package: sliders, check shots, import rules, build stamp, instancing keeper
+- [ ] `thyrsa init`: one command that gives any game project a self-running brain
+- [ ] Claude Code hooks and commands: the brain loads, logs and hands off on its own
 - [ ] Blender add-on that files assets into the journal
 - [ ] Web dashboard for the journal
 - [ ] Sample project wired end to end
 
-## License
+## ✦ Security · Contributing · License
 
-[MIT](LICENSE) © 2026 Thyrsa
+- **Security:** every commit, push and CI run is leak-checked. Report issues privately: [`SECURITY.md`](SECURITY.md).
+- **Contributing:** issues and pull requests welcome; tests and a clean leak check required: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- **License:** [MIT](LICENSE) © 2026 Thyrsa.
 
-<p align="center"><sub>Made by <b>Thyrsa</b> · built with Claude</sub></p>
+<br>
+
+<p align="center">
+  <img src="assets/thyrsa-leaf.png" alt="Thyrsa" width="56"><br>
+  <sub><b>THYRSA</b> · tools for people who build with AI</sub><br>
+  <sub>If this helped you, a ⭐ helps others find it.</sub>
+</p>
+
+<!-- keywords: AI game development, game dev AI agent, Unity MCP server, Claude Code game development, Model Context Protocol, AI project memory, LLM game development workflow, indie game dev tools, Unity build pipeline, AI pair programming for games, agentic game development, game development knowledge base -->
