@@ -12,6 +12,7 @@ Studios, tool makers, educators, creators and AI companies: we are open to colla
 
 ## Ways to support the project
 
+- ♥ **[Donate](https://donate.stripe.com/14A7sN4G82dv11LdZA4ow00)**, pay what you want. It funds the time that turns our production fixes into public lessons and tools.
 - ⭐ **Star the repo.** It is the single biggest signal that helps others find it.
 - 📣 **Share what you built** in *Show and tell*, or post it with the tag `#ThyrsaGaming`.
 - 🧩 **Contribute:** pick a [`good first issue`](https://github.com/Thyrsa-AI/thyrsa-gaming/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or write up a lesson from your own production.

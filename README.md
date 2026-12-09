@@ -19,6 +19,7 @@
   <img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP-server-111111?style=flat-square&logo=modelcontextprotocol&logoColor=white">
   <a href="../../actions/workflows/codeql.yml"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/Thyrsa-AI/thyrsa-gaming/codeql.yml?branch=main&label=CodeQL&style=flat-square"></a>
   <a href="../../discussions"><img alt="Discussions" src="https://img.shields.io/github/discussions/Thyrsa-AI/thyrsa-gaming?style=flat-square&color=b08c34&label=discussions"></a>
+  <a href="https://donate.stripe.com/14A7sN4G82dv11LdZA4ow00"><img alt="Support" src="https://img.shields.io/badge/support-donate-d97757?style=flat-square&logo=stripe&logoColor=white"></a>
   <a href="../../stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Thyrsa-AI/thyrsa-gaming?style=flat-square&color=111111"></a>
 </p>
 
@@ -40,6 +41,11 @@
     <td align="center" width="25%"><h3>🎮</h3><b>Build loop</b><br><sub>no change counts<br>until it is seen</sub></td>
   </tr>
 </table>
+
+<p align="center">
+  <a href="https://donate.stripe.com/14A7sN4G82dv11LdZA4ow00"><img alt="Support Thyrsa Gaming" src="https://img.shields.io/badge/%E2%99%A5%20Support%20Thyrsa%20Gaming-donate-d97757?style=for-the-badge&logo=stripe&logoColor=white"></a><br>
+  <sub>Pay what you want. It keeps the lessons, tools and releases coming.</sub>
+</p>
 
 ---
 
@@ -275,7 +281,7 @@ Studios, tool makers, educators, creators and AI companies: integrations, joint 
 
 - **Security:** every commit, push and CI run is leak-checked. Report issues privately: [`SECURITY.md`](SECURITY.md).
 - **Contributing:** issues and pull requests welcome; tests and a clean leak check required: [`CONTRIBUTING.md`](CONTRIBUTING.md).
-- **Support:** help, collaborations and ways to support the project: [`SUPPORT.md`](SUPPORT.md).
+- **Support:** help, collaborations and ways to support the project: [`SUPPORT.md`](SUPPORT.md), or [donate](https://donate.stripe.com/14A7sN4G82dv11LdZA4ow00).
 - **Citing:** use the *Cite this repository* button (from [`CITATION.cff`](CITATION.cff)).
 - **License:** [MIT](LICENSE) © 2026 Thyrsa.
 
