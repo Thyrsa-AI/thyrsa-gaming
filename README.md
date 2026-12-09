@@ -271,10 +271,6 @@ Studios, tool makers, educators, creators and AI companies: integrations, joint 
   <a href="../../graphs/contributors"><img src="https://contrib.rocks/image?repo=Thyrsa-AI/thyrsa-gaming" alt="Contributors"></a>
 </p>
 
-<p align="center">
-  <a href="https://star-history.com/#Thyrsa-AI/thyrsa-gaming&Date"><img src="https://api.star-history.com/svg?repos=Thyrsa-AI/thyrsa-gaming&type=Date" alt="Star history" width="600"></a>
-</p>
-
 ## ✦ Security · Contributing · License
 
 - **Security:** every commit, push and CI run is leak-checked. Report issues privately: [`SECURITY.md`](SECURITY.md).
