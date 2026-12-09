@@ -150,6 +150,8 @@ Unity: *Package Manager → Add package from disk →* `unity/com.thyrsa.gaming/
 | 05 | [**Assets**](docs/05-assets.md) | Folder rules, import rules, shared materials, GPU instancing, LODs, big files |
 | 06 | [**Scoring to 9.5**](docs/06-scoring.md) | Axes, evidence, averages and the road to 9.5 |
 | 07 | [**Security**](docs/07-security.md) | What never goes public and how this repo enforces it |
+| ★ | [**AI game dev toolkit**](docs/AI-TOOLS.md) | 72 curated tools: AI models, MCP servers, Unity packages, Blender add-ons |
+| ? | [**FAQ**](docs/FAQ.md) | Scope, limits, setup and safety, answered plainly |
 
 **Production lessons** &nbsp;→&nbsp; [URP strips GPU instancing in player builds](docs/lessons/urp-instancing-stripped.md) · [Day/night palette pops](docs/lessons/day-night-pops.md) · [Taming a harsh noon](docs/lessons/harsh-noon.md) · [Blender bevel scrambles int layers](docs/lessons/blender-bevel-int-layers.md) · [Twilight that feels real](docs/lessons/real-twilight.md)
 
@@ -184,6 +186,12 @@ No. There is no delete in the journal, the MCP tools or the API. Rows are marked
 <summary><b>Who is it for?</b></summary>
 Solo developers and small studios who build with AI every day and want the AI to remember, verify and improve, without paying for seats or renting servers.
 </details>
+
+More answers, including limits and what to configure: [**full FAQ**](docs/FAQ.md).
+
+## ✦ The AI game dev toolkit
+
+**[72 tools we have tested and collected →](docs/AI-TOOLS.md)** AI models and 3D generators, MCP servers for Unity and Blender, Unity packages, Blender add-ons, texturing, animation, testing and pipeline tools, each with its licence and what it is good for.
 
 ## ✦ Built with
 
