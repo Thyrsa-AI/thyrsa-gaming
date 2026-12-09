@@ -85,6 +85,6 @@ if [ $rc -ne 0 ] || extract_errors "$LOGS/build.log" || grep -qE "Build Finished
 fi
 
 # 6. a log said it worked: that is REPORTED evidence. It becomes SEEN only after someone looks at the checks.
-echo "unity_build: built $VERSION (reported by the log). Next: check shots, time-lapse, pop test."
+echo "unity_build: built $VERSION (reported by the log). Next: check shots, time-lapse, pop test, then tools/studio_after_build.sh."
 journal builds version="$VERSION" result=ok reported="unity log: build finished without errors; output $OUT"
 exit 0

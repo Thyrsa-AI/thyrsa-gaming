@@ -1,12 +1,12 @@
 {
   "name": "com.thyrsa.gaming",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "displayName": "Thyrsa Gaming",
-  "description": "Named revertible sliders, scripted check shots and day-cycle time-lapses, a journal client, folder import rules, an instancing keeper and a build stamp. Part of the open Thyrsa Gaming kit.",
+  "description": "Named revertible sliders, scripted check shots and day-cycle time-lapses, a journal client, live-config and player clients, folder import rules, an instancing keeper and a build stamp. Part of the open Thyrsa Gaming kit.",
   "unity": "6000.0",
   "license": "MIT",
   "author": { "name": "Thyrsa" },
-  "keywords": ["build", "testing", "screenshots", "ai", "journal"],
+  "keywords": ["build", "testing", "screenshots", "ai", "journal", "remote-config", "cloud-saves"],
   "dependencies": {
     "com.unity.modules.imageconversion": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",

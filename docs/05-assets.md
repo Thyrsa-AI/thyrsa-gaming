@@ -67,6 +67,8 @@ thyrsa-journal add assets name=rock_arch_a kind=mesh source="own Blender script,
 
 If you cannot fill in `source` and `license`, the asset does not go in the game.
 
+For the whole catalogue in one push (content hash, versions, where each asset is used, duplicates), see [assets and world](studio/assets-and-world.md): `python3 tools/studio_push.py assets Assets/Resources/DuneRunner/bld --dry-run`. An `_info.json` may also carry `tags` and `used_in`.
+
 ## Big binaries out of git
 
 Git is for text. Large binaries (models, textures, audio, `.blend` files, builds) go to object storage:

@@ -54,6 +54,14 @@ These rules are for an AI assistant (Claude Code or any other) working in a game
 - When the context gets large, write a handoff in `brain/context/IN-FLIGHT.md` (newest entry on top, every field filled, Proof split into seen and reported) and run `python3 tools/handoff_check.py` until it exits 0.
 - Hand off only when nothing is running (no build, no render, no worker).
 
+## The studio backend
+
+- Two keys, never mixed: the **studio key** (secret) stays in the build machine's environment; the **game key** (`thp_...`, publishable) is the only key that goes into a game build. Never print, log or commit either.
+- Data reaches the studio from the pipeline (`tools/studio_after_build.sh`), not by hand. Do not type build results, check runs or assets into it.
+- A studio push is non-fatal: it must never fail a build. Run `tools/studio_push.py ... --dry-run` first when you change an adapter.
+- Turning on the kill switch or maintenance, pruning check pictures and deleting a player are the person's decisions. Ask first.
+- A push that printed "sent" is REPORTED. It is SEEN when you read the row back (`GET /v1/studio/monitor`, the build's page).
+
 ## Before every commit
 
 - Run `tools/leak_check.sh`. Commit only when it prints `leak_check: CLEAN`.

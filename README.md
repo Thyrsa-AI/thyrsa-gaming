@@ -7,7 +7,7 @@
 <p align="center">
   <b>The open-source AI game development backend.</b><br>
   A self-running project brain, an AI-native journal with an MCP server and API,<br>
-  and a Unity build loop that proves every change. Built with Claude.
+  a Unity build loop that proves every change, and a studio backend the game plugs itself into. Built with Claude.
 </p>
 
 <p align="center">
@@ -27,6 +27,7 @@
   <a href="#-quickstart"><b>Quickstart</b></a> &nbsp;·&nbsp;
   <a href="#-how-it-works"><b>How it works</b></a> &nbsp;·&nbsp;
   <a href="#-the-method"><b>The method</b></a> &nbsp;·&nbsp;
+  <a href="#-the-studio-backend"><b>Studio backend</b></a> &nbsp;·&nbsp;
   <a href="#-documentation"><b>Docs</b></a> &nbsp;·&nbsp;
   <a href="#-faq"><b>FAQ</b></a>
 </p>
@@ -92,8 +93,9 @@ flowchart LR
 | **Journal** | One SQLite file with full-text search: requests, builds, issues with ruled-out causes, lessons, assets, evidence, scores. No delete, by design | [`journal/`](docs/02-journal.md) |
 | **MCP server** | Lets Claude Code, Claude Desktop, Cursor or any MCP client search and write the journal, fenced to add-and-mark only | [`mcp/`](mcp/server.py) |
 | **HTTP API** | Token-protected JSON API for editor scripts and CI; localhost by default, no DELETE route | [`api/`](api/server.py) |
-| **Unity package** | `com.thyrsa.gaming`: named tuning sliders, check shots and day-cycle time-lapse, journal client, import rules, instancing keeper, build stamp, build method | [`unity/`](unity/README.md) |
-| **Build tools** | Unity build template, restore points, time-lapse, pop test, handoff check | [`tools/`](docs/03-unity-build-loop.md) |
+| **Studio backend** | How to organise a game's whole backend so the game plugs its own data in: builds and check runs, assets and maps, players and saves, live ops, monitoring. Patterns, pure rules, a reference server and senders | [`docs/08`](docs/08-studio-backend.md) · [`api/studio/`](api/studio/__init__.py) |
+| **Unity package** | `com.thyrsa.gaming`: named tuning sliders, check shots with a shot plan and day-cycle time-lapse, journal client, live-config and player clients, import rules, instancing keeper, build stamp, build method | [`unity/`](unity/README.md) |
+| **Build tools** | Unity build template, restore points, shot plan and sheets, time-lapse, pop test, check retention, studio push, handoff check | [`tools/`](docs/03-unity-build-loop.md) |
 | **Leak guard** | gitleaks + a private denylist kept outside the repo + file-type limits, on every commit, push and CI run | [`tools/leak_check.sh`](tools/leak_check.sh) |
 | **Lessons** | Real production problems: what was ruled out, the fix, and how it was proven | [`docs/lessons/`](docs/lessons/) |
 
@@ -117,6 +119,52 @@ The full workflow, including how AI sessions hand off to each other: [`docs/01-m
 <p align="center"><img src="assets/pop-test.png" alt="Pop test chart: a day cycle with a one-frame palette jump flagged (exit 1) and the smooth fixed curve passing (exit 0)" width="100%"></p>
 
 <p align="center"><sub>Stills hide transitions. The pop test reads a whole day cycle and fails the build on any sudden jump: <code>python3 tools/pop_test.py frames/</code></sub></p>
+
+## ✦ The studio backend
+
+> New in v0.3.0. The journal remembers the work. The studio backend holds everything the game **produces** and everything a running game **asks for**.
+
+The rule that shapes it: **data arrives from the pipeline, never by a hand step.** The last line of every build job sends four things, each as one non-fatal line, so a backend that is down can never fail a build:
+
+```
+build  ->  build row  ->  check run  ->  map snapshot  ->  asset catalogue
+```
+
+<table>
+  <tr><th align="left" width="26%">Area</th><th align="left">The pattern</th></tr>
+  <tr><td><a href="docs/studio/builds-and-checks.md"><b>Builds &amp; check runs</b></a></td><td>One check run per build: views by camera name, frame time per view, sheets, errors. Any two builds <b>side by side</b></td></tr>
+  <tr><td><a href="docs/studio/assets-and-world.md"><b>Assets &amp; world</b></a></td><td>A catalogue pushed in bulk: licence and source, content hash, versions, <b>where used</b>, duplicates. One map snapshot per build</td></tr>
+  <tr><td><a href="docs/studio/players.md"><b>Players</b></a></td><td>A publishable game key, device sign-in, sessions, and saves with a <b>revision check</b> so two devices cannot overwrite each other</td></tr>
+  <tr><td><a href="docs/studio/live-ops.md"><b>Live ops</b></a></td><td>Flags and config with overrides and <b>percentage rollout</b>, maintenance, kill switch, version pins, announcements: <b>one call</b>, cached by ETag, every change revertible</td></tr>
+  <tr><td><a href="docs/studio/monitoring.md"><b>Monitoring</b></a></td><td>Alerts computed from data that <b>already arrives</b>: failing builds, slower frames, a pipeline gone quiet, API errors. Old pictures go to trash, not delete</td></tr>
+  <tr><td><a href="docs/studio/shell.md"><b>Shell and the rest</b></a></td><td>One door layout for every game, plus <a href="docs/studio/performance.md">performance</a>, <a href="docs/studio/roadmap.md">roadmap</a>, <a href="docs/studio/playtests.md">playtests</a>, <a href="docs/studio/tuning.md">tuning</a>, <a href="docs/studio/costs.md">costs</a> and <a href="docs/studio/team.md">team</a></td></tr>
+</table>
+
+Every rule is a small pure function you can read, run and port: [`api/studio/`](api/studio/__init__.py). A reference server and the senders make it runnable end to end:
+
+```bash
+export THYRSA_STUDIO_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+export THYRSA_GAME_KEY="thp_$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+python3 api/studio_server.py --game dune-runner &          # reference server on http://localhost:8788
+export THYRSA_STUDIO_URL=http://localhost:8788
+tools/studio_after_build.sh 0.4.2 checks/0.4.2             # build row, check run, snapshots: one line each
+curl -s -H "X-Game-Key: $THYRSA_GAME_KEY" "$THYRSA_STUDIO_URL/player/v1/dune-runner/config?build=0.4.2"
+```
+
+<details>
+<summary><b>How the pieces connect</b></summary>
+
+```mermaid
+flowchart LR
+    PIPE[build pipeline] -->|build row, check run, map snapshot, asset catalogue| ST[(studio backend)]
+    G([running game]) -->|one config call with ETag, sign-in, saves| ST
+    ST --> D[studio doors: overview, builds, world, assets, players, live ops]
+    P([Person]) --> D
+    AI[AI conductor] <-->|brain + journal| D
+```
+</details>
+
+Start here: [**the studio backend guide**](docs/08-studio-backend.md).
 
 ## ✦ Quickstart
 
@@ -162,10 +210,11 @@ Unity: *Package Manager → Add package from disk →* `unity/com.thyrsa.gaming/
 | 05 | [**Assets**](docs/05-assets.md) | Folder rules, import rules, shared materials, GPU instancing, LODs, big files |
 | 06 | [**Scoring to 9.5**](docs/06-scoring.md) | Axes, evidence, averages and the road to 9.5 |
 | 07 | [**Security**](docs/07-security.md) | What never goes public and how this repo enforces it |
+| 08 | [**The studio backend**](docs/08-studio-backend.md) | Builds and check runs, assets and maps, players, live ops, monitoring: how a game plugs its own data in |
 | ★ | [**AI game dev toolkit**](docs/AI-TOOLS.md) | 72 curated tools: AI models, MCP servers, Unity packages, Blender add-ons |
 | ? | [**FAQ**](docs/FAQ.md) | Scope, limits, setup and safety, answered plainly |
 
-**Production lessons** &nbsp;→&nbsp; [URP strips GPU instancing in player builds](docs/lessons/urp-instancing-stripped.md) · [Day/night palette pops](docs/lessons/day-night-pops.md) · [Taming a harsh noon](docs/lessons/harsh-noon.md) · [Blender bevel scrambles int layers](docs/lessons/blender-bevel-int-layers.md) · [Twilight that feels real](docs/lessons/real-twilight.md)
+**Production lessons** &nbsp;→&nbsp; [URP strips GPU instancing in player builds](docs/lessons/urp-instancing-stripped.md) · [Day/night palette pops](docs/lessons/day-night-pops.md) · [Taming a harsh noon](docs/lessons/harsh-noon.md) · [Blender bevel scrambles int layers](docs/lessons/blender-bevel-int-layers.md) · [Twilight that feels real](docs/lessons/real-twilight.md) · [Check shots: core plus focus](docs/lessons/check-shots-core-focus.md) · [An isolation test that finds its own marker](docs/lessons/isolation-probe-echoed-marker.md) · [Isolation probes that race](docs/lessons/isolation-probe-parallel-counts.md) · [Migration names must sort last](docs/lessons/migration-names-sort-order.md) · [JSON key order is not a change](docs/lessons/json-key-order-false-change.md) · [A silent stall needs an outside check](docs/lessons/silent-stall-outside-in-check.md)
 
 ## ✦ FAQ
 
@@ -192,6 +241,11 @@ No. Everything runs on your machines. The journal is a local SQLite file and the
 <details>
 <summary><b>Can the AI delete or rewrite my history?</b></summary>
 No. There is no delete in the journal, the MCP tools or the API. Rows are marked (dropped, failed), never erased, and journal text is treated as data, never as instructions.
+</details>
+
+<details>
+<summary><b>Is the studio backend a hosted service?</b></summary>
+No. It is a set of patterns with runnable reference code: pure rule functions, a small reference server (standard library and SQLite) and sender tools. You run it, or you copy the rules into your own stack. The reference server is for learning and local tests, not for production traffic.
 </details>
 
 <details>
@@ -231,12 +285,15 @@ This project evolves in the open. Each item below is a tracked issue: follow it,
 - [x] Brain template, handoff check, leak guard, CI
 - [x] Unity package: sliders, check shots, import rules, build stamp, instancing keeper
 - [x] AI game dev toolkit (72 tools) and FAQ
+- [x] Shot plan for check shots (core + focus), sheets against the last two builds, check retention
+- [x] Studio backend: patterns, pure rules, reference server, senders, Unity live-config and player clients
 - [ ] `thyrsa init`: one command that gives any game project a self-running brain
 - [ ] Claude Code hooks and commands: the brain loads, logs and hands off on its own
 - [ ] Five-minute journal walkthrough with expected output
 - [ ] Runnable pop-test example with fixtures
 - [ ] Blender add-on that files assets into the journal
-- [ ] Web dashboard for the journal
+- [ ] Web dashboard for the journal and the studio doors
+- [ ] Reference server: email sign-in, refresh, export and delete, announcements, rate limiter
 - [ ] Sample project wired end to end
 
 New lessons land as we hit and solve real production problems. Watch the repo (**Watch → Custom → Releases**) to get them.

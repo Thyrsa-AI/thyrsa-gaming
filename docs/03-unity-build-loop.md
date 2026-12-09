@@ -33,6 +33,32 @@ Run the player with a window. `-batchmode -nographics` renders nothing.
 
 **Flat names.** If your copy-back from the build machine copies only the top level of a folder, subfolders get lost. Put everything in one folder with descriptive flat names (`shot_03_canyon_night.png`), not `canyon/night.png`.
 
+## Shot plan: core plus focus
+
+One flat list of poses grows forever and keeps photographing finished work. Once you have more than a handful, give `CheckShots` a **shot plan** instead (a JSON text asset; sample in `unity/com.thyrsa.gaming/Samples~/check_shots.example.json`):
+
+- **core**: about 20 fixed views sorted by area, taken every build, each with its frame time (`c03-town-gate.png`)
+- **focus**: 4 to 6 views of the piece you are working on now (`f-canyon-bridge-side.png`)
+- **retired**: a finished piece's views stay in the file and stop running
+
+```bash
+python3 tools/shot_plan.py                       # what the next build takes
+python3 tools/shot_plan.py focus canyon-bridge   # point the focus at a set
+python3 tools/shot_plan.py retire canyon-bridge  # the piece is done
+python3 tools/shot_sheets.py checks/0.4.2        # sheets: two builds ago | last build | this build (needs Pillow)
+python3 tools/check_retention.py checks archive --keep 5          # dry run; add --apply to pack older runs
+```
+
+`shot_sheets.py` writes one picture per area plus `00-overview.jpg`, the one picture to open first. Why this split: [the lesson](lessons/check-shots-core-focus.md).
+
+## After the build: send it to the studio
+
+```bash
+tools/studio_after_build.sh 0.4.2 checks/0.4.2 Assets/Resources/DuneRunner/bld
+```
+
+Sends the build row, the check run, any `snapshot-<map>.json` in the run folder and the asset catalogue to your [studio backend](08-studio-backend.md). Every push is one printed line and never fails the build.
+
 ## Time-lapse of a full day
 
 With a time-of-day callback set, `CheckShots` can also render a fixed pose at 144 evenly spaced hours (one frame every 10 game minutes) as `frame_000.png` to `frame_143.png`:

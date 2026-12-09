@@ -41,3 +41,15 @@ The documented setup is local: the server defaults to localhost and requires a b
 ## 10. Can I use Thyrsa Gaming commercially, and what stays private?
 
 The repo is MIT licensed, including commercial use subject to the license notice requirements; it is supplied without warranty. Keep your real game's IP, credentials, personal data and local journal database out of public contributions. Public examples use fictional Dune Runner content. See the [license](../LICENSE), [contribution rules](../CONTRIBUTING.md) and [security guide](07-security.md).
+
+## 11. What is the studio backend, and is it a hosted service?
+
+It is a set of patterns for organising a game's backend (builds and check runs, assets and maps, players, live ops, monitoring), with runnable reference code: pure rule functions in `api/studio/`, a small reference server and sender tools. Nothing is hosted for you. The reference server uses the standard library and SQLite, handles one game, and has no rate limiter, no email sign-in and no picture storage; it is for learning and local tests. See the [studio backend guide](08-studio-backend.md).
+
+## 12. Can I ship the game key inside my build?
+
+Yes, that is its purpose. The game key (`thp_...`) is publishable: it names one game and opens only that game's player doors. The studio key is different: it is secret, belongs in the build machine's environment and must never be in a build, a log or a repository. The two have different shapes so each parser refuses the other. See [players](studio/players.md).
+
+## 13. Have the Unity live-config and player clients been tested in Unity?
+
+The contracts they speak are tested over HTTP in `tests/test_studio.py` against the reference server. The C# files themselves (`LiveConfig`, `PlayerClient`, `StudioJson`) are new in v0.3.0 and are written against Unity 6; this repo's CI runs the Python tests and does not compile or run the Unity package. Treat them as reference clients and report problems in an issue.
