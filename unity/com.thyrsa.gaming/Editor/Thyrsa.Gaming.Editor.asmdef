@@ -1,0 +1,10 @@
+{
+    "name": "Thyrsa.Gaming.Editor",
+    "rootNamespace": "Thyrsa.Gaming.Editor",
+    "references": ["Thyrsa.Gaming"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

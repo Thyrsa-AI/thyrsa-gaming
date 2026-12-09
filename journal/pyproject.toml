@@ -1,0 +1,13 @@
+[project]
+name = "thyrsa-journal"
+version = "0.1.0"
+description = "The project journal behind Thyrsa Gaming: requests, builds, issues, lessons, evidence and scores in one SQLite file"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+[project.optional-dependencies]
+mcp = ["mcp>=1.2"]
+[project.scripts]
+thyrsa-journal = "thyrsa_journal.cli:main"
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"

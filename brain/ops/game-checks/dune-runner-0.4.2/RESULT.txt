@@ -1,0 +1,5 @@
+version: 0.4.2
+result: PASS
+pop_test: clean (144 frames, cyclic, 0 pops)
+seen: shots 00-05 side by side with 0.4.1; time-lapse frames 060-090 at full size; day.mp4 watched end to end
+reported: build log "Build succeeded"; frame time at oasis_noon 15.1 ms from a worker's profiler capture

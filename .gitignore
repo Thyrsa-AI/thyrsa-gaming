@@ -1,0 +1,18 @@
+# secrets and local state never go in this repo
+*.env       # leak-ok (pattern, not a file)
+.env*       # leak-ok
+secrets/
+*.pem
+*.key
+journal.db
+*.sqlite*
+__pycache__/
+.venv/
+node_modules/
+# Unity generated
+Library/
+Temp/
+Logs/
+UserSettings/
+Build/
+Builds/
