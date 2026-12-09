@@ -93,6 +93,10 @@ flowchart LR
 | **Leak guard** | gitleaks + a private denylist kept outside the repo + file-type limits, on every commit, push and CI run | [`tools/leak_check.sh`](tools/leak_check.sh) |
 | **Lessons** | Real production problems: what was ruled out, the fix, and how it was proven | [`docs/lessons/`](docs/lessons/) |
 
+<p align="center"><img src="assets/journal-schema.png" alt="Journal schema: requests, issues, lessons, builds, evidence, scores, assets and tools tables in one SQLite file with full-text search and no delete" width="100%"></p>
+
+<p align="center"><img src="assets/terminal-demo.png" alt="Real terminal output of thyrsa-journal: logging a request, an issue with ruled-out causes, a lesson, a search and a piece score" width="100%"></p>
+
 ## ✦ The method
 
 > Six rules carry most of the weight. The tools exist to make them effortless.
@@ -105,6 +109,10 @@ flowchart LR
 6. **Score honestly and keep raising to 9.5.** *Write down the next step that raises each axis.*
 
 The full workflow, including how AI sessions hand off to each other: [`docs/01-method.md`](docs/01-method.md).
+
+<p align="center"><img src="assets/pop-test.png" alt="Pop test chart: a day cycle with a one-frame palette jump flagged (exit 1) and the smooth fixed curve passing (exit 0)" width="100%"></p>
+
+<p align="center"><sub>Stills hide transitions. The pop test reads a whole day cycle and fails the build on any sudden jump: <code>python3 tools/pop_test.py frames/</code></sub></p>
 
 ## ✦ Quickstart
 
