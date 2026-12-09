@@ -8,7 +8,7 @@
 
 ## Collaborations
 
-Studios, tool makers, educators, creators and AI companies: we are open to collaborations, integrations and joint write-ups. Start a thread in [Discussions](https://github.com/Thyrsa-AI/thyrsa-gaming/discussions) or reach Thyrsa through [thyrsa.com](https://thyrsa.com).
+Studios, tool makers, educators, creators and AI companies: we are open to collaborations, integrations and joint write-ups. Reply in the [Collaborate with Thyrsa](https://github.com/Thyrsa-AI/thyrsa-gaming/discussions/12) thread or reach Thyrsa through [thyrsa.com](https://thyrsa.com).
 
 ## Ways to support the project
 

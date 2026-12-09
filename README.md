@@ -261,7 +261,7 @@ Start with a [`good first issue`](../../issues?q=is%3Aissue+is%3Aopen+label%3A%2
 
 **🤝 Collaborate**<br>
 Studios, tool makers, educators, creators and AI companies: integrations, joint write-ups, partnerships.<br>
-[Get in touch →](SUPPORT.md#collaborations)
+[Get in touch →](../../discussions/12)
 
 </td>
 </tr>
