@@ -42,10 +42,6 @@
   </tr>
 </table>
 
-<p align="center">
-  <a href="https://donate.stripe.com/14A7sN4G82dv11LdZA4ow00"><img alt="Support Thyrsa Gaming" src="https://img.shields.io/badge/%E2%99%A5%20Support%20Thyrsa%20Gaming-donate-d97757?style=for-the-badge&logo=stripe&logoColor=white"></a><br>
-  <sub>Pay what you want. It keeps the lessons, tools and releases coming.</sub>
-</p>
 
 ---
 
@@ -272,6 +268,11 @@ Studios, tool makers, educators, creators and AI companies: integrations, joint 
 </td>
 </tr>
 </table>
+
+<p align="center">
+  <a href="https://donate.stripe.com/14A7sN4G82dv11LdZA4ow00"><img alt="Support Thyrsa Gaming" src="https://img.shields.io/badge/%E2%99%A5%20Support%20Thyrsa%20Gaming-donate-d97757?style=for-the-badge&logo=stripe&logoColor=white"></a><br>
+  <sub>Pay what you want. It keeps the lessons, tools and releases coming.</sub>
+</p>
 
 <p align="center">
   <a href="../../graphs/contributors"><img src="https://contrib.rocks/image?repo=Thyrsa-AI/thyrsa-gaming" alt="Contributors"></a>
