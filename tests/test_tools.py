@@ -1,4 +1,4 @@
-import math, os, sys, tempfile, unittest
+import math, os, subprocess, sys, tempfile, unittest
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import pop_test, handoff_check
@@ -22,6 +22,40 @@ class PopTest(unittest.TestCase):
     def test_flat_or_short_input(self):
         self.assertEqual(pop_test.find_pops([0.3] * 10), [])
         self.assertEqual(pop_test.find_pops([0.1, 0.9]), [])
+
+
+class PopTestExample(unittest.TestCase):
+    """The fixtures in examples/pop-test/ and the output shown in its README."""
+    EXAMPLE = os.path.join(ROOT, "examples", "pop-test")
+
+    def run_fixture(self, name):
+        return subprocess.run(
+            [sys.executable, os.path.join(ROOT, "tools", "pop_test.py"),
+             "--values", os.path.join(self.EXAMPLE, name)],
+            capture_output=True, text=True)
+
+    def test_smooth_fixture_passes(self):
+        r = self.run_fixture("smooth.txt")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("pop_test: CLEAN", r.stdout)
+        self.assertNotIn("POP", r.stdout)
+
+    def test_pop_fixture_fails_at_frame_89(self):
+        r = self.run_fixture("pop.txt")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("POP 89 -> 90", r.stdout)
+        self.assertIn("pop_test: 1 pop(s)", r.stdout)
+
+    def test_pop_fixture_is_the_smooth_curve_plus_one_switch(self):
+        def load(name):
+            with open(os.path.join(self.EXAMPLE, name)) as f:
+                return [float(x) for x in f.read().split()]
+        smooth, pop = load("smooth.txt"), load("pop.txt")
+        self.assertEqual(len(smooth), 144)
+        self.assertEqual(len(pop), 144)
+        offsets = [round(p - s, 4) for s, p in zip(smooth, pop)]
+        self.assertEqual(offsets[:90], [0.0] * 90)
+        self.assertEqual(offsets[90:], [0.08] * 54)
 
 
 class HandoffCheck(unittest.TestCase):
